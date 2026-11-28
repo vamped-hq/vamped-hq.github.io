@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-4 -23 128 128" role="img" aria-labelledby="title">
+  <title id="title">vamped</title>
+  <!-- The bat from src/components/Bat.astro, in the design tokens' default colours: the night
+       accent on dark backgrounds, the day accent on light ones. -->
+  <style>
+    .bat { fill: #6c459d; }
+    @media (prefers-color-scheme: dark) { .bat { fill: #c9b8ff; } }
+  </style>
+  <path class="bat" d="M53 37C37 14 18 15 4 9c4 13 3 27 0 39 12-6 19-2 23 8 7-6 16-3 22 5M67 37C83 14 102 15 116 9c-4 13-3 27 0 39-12-6-19-2-23 8-7-6-16-3-22 5"/>
+  <path class="bat" d="M43 33 42 10 57 22h8L79 10l-2 24c10 14 4 39-17 39S33 47 43 33"/>
+  <g fill="#f6f1ff">
+    <ellipse cx="50" cy="41" rx="4" ry="6"/><ellipse cx="70" cy="41" rx="4" ry="6"/>
+    <path d="m53 53 4 8 3-7 3 7 4-8"/>
+  </g>
+  <g fill="#251733"><circle cx="51" cy="42" r="2"/><circle cx="69" cy="42" r="2"/></g>
+  <g fill="#fb8f9e"><ellipse cx="41" cy="50" rx="5" ry="3"/><ellipse cx="79" cy="50" rx="5" ry="3"/></g>
+</svg>
