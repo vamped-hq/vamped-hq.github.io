@@ -3,8 +3,8 @@ import { defineConfig } from 'astro/config';
 import visualEditor from '@vamped/editor';
 
 export default defineConfig({
-  // The deployed site (GitHub Pages), for canonical links. Change it when the site gets its own domain.
-  site: 'https://vamped-io.github.io',
+  // The deployed site (GitHub Pages, custom domain), for canonical links.
+  site: 'https://vamped.dev',
   devToolbar: { enabled: false },
   // Code in the docs takes its colours from the design tokens (src/styles/docs.css).
   markdown: { shikiConfig: { theme: 'css-variables' } },

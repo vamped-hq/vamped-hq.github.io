@@ -25,7 +25,7 @@ Write one module that lists your tokens. The editor builds its controls, the sch
 | `DESIGN_URL` | Where the deployed site serves the saved tokens as JSON, for example `/admin/design.json`. |
 | `DESIGN_FILE` | The tokens' file, for example `src/content/settings/design.yml`. |
 
-The quickest start is to copy [this website's module](https://github.com/vamped-io/vamped-io.github.io/blob/main/src/lib/design-tokens.ts) and change the list. Build CSS only from validated values (hex colours, whole numbers in a range, names from fixed lists), so token data can never inject CSS.
+The quickest start is to copy [this website's module](https://github.com/vamped-hq/vamped-hq.github.io/blob/main/src/lib/design-tokens.ts) and change the list. Build CSS only from validated values (hex colours, whole numbers in a range, names from fixed lists), so token data can never inject CSS.
 
 ## 2. Turn the editor on
 

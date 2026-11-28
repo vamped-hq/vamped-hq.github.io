@@ -24,7 +24,7 @@ export const callout = defineBlock({
     text: z.string().max(300).optional(),
     button: linkSchema.optional(),
   }),
-  defaults: { heading: 'Free forever, like immortality.', button: { text: 'Find us on GitHub', href: 'https://github.com/vamped-io/vamped' } },
+  defaults: { heading: 'Free forever, like immortality.', button: { text: 'Find us on GitHub', href: 'https://github.com/vamped-hq/vamped' } },
   fields: [
     { name: 'heading', label: 'Heading', type: 'text', inline: true },
     { name: 'text', label: 'Text', type: 'textarea', inline: true, optional: true },

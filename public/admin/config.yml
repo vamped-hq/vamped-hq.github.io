@@ -4,7 +4,7 @@
 backend:
   name: github
   # Your GitHub repository and branch.
-  repo: vamped-io/vamped-io.github.io
+  repo: vamped-hq/vamped-hq.github.io
   branch: main
   # Sign in with a GitHub access token (fine-grained, Contents: read and write on this repository).
   # On localhost, Sveltia also offers "Work with Local Repository", which edits this folder

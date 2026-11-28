@@ -15,7 +15,7 @@ sections:
         href: '#how-it-works'
         text: Get started
       secondary:
-        href: https://github.com/vamped-io/vamped
+        href: https://github.com/vamped-hq/vamped
         newTab: true
         text: View on GitHub
       tagline: Give your static site a bite of visual editing.
@@ -118,7 +118,7 @@ sections:
       anchor: open-source
       badge: MIT licensed. Community spirited.
       button:
-        href: https://github.com/vamped-io/vamped
+        href: https://github.com/vamped-hq/vamped
         newTab: true
         text: Find us on GitHub
       heading: Free forever, like immortality.

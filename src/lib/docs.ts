@@ -18,4 +18,4 @@ export const docGroups = (docs: Doc[]) =>
   DOC_SECTION_KEYS.map((section) => ({ section, label: DOC_SECTIONS[section], docs: docs.filter((doc) => doc.data.section === section) })).filter((group) => group.docs.length > 0);
 
 /** Where a doc's file is on GitHub, for "Edit this page". */
-export const EDIT_BASE = 'https://github.com/vamped-io/vamped-io.github.io/edit/main/src/content/docs';
+export const EDIT_BASE = 'https://github.com/vamped-hq/vamped-hq.github.io/edit/main/src/content/docs';

@@ -29,4 +29,4 @@ order: 1
 - [Blocks](/docs/blocks/) explains how to describe a block and mark up its component.
 - [Integration options](/docs/options/) lists the optional parts: a design-token editor, CMS styling, your own CMS modules.
 
-The source is on [GitHub](https://github.com/vamped-io/vamped) under the MIT licence.
+The source is on [GitHub](https://github.com/vamped-hq/vamped) under the MIT licence.

@@ -7,7 +7,7 @@ nav:
   - text: Docs
     href: /docs/
   - text: GitHub
-    href: https://github.com/vamped-io/vamped
+    href: https://github.com/vamped-hq/vamped
 cta:
   text: Get started
   href: '#how-it-works'
@@ -16,7 +16,7 @@ footerLinks:
   - text: Docs
     href: /docs/
   - text: GitHub
-    href: https://github.com/vamped-io/vamped
+    href: https://github.com/vamped-hq/vamped
   - text: npm
     href: https://www.npmjs.com/package/@vamped/editor
   - text: Licence

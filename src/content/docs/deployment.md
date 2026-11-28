@@ -18,7 +18,7 @@ order: 5
 The preview renders `.astro` components, so it needs a server. There are two ways to have one:
 
 - **Locally, with `astro dev`** (the usual way). Editors run the site on their machine, open `http://localhost:4321/admin/`, and save to the same repository as everyone else. The preview runs on the other loopback name (`127.0.0.1` when the CMS is on `localhost`), so it can never read the CMS's session.
-- **A standalone preview service** (`service: true`, needs `@astrojs/node`). It builds the preview as a Node server you run on its own hostname, so editors can use the deployed CMS with a live preview. The CMS is then built with `VITE_VISUAL_PREVIEW_URL` set to that server, and the server is told which CMS origins to accept. The details are in the [architecture notes](https://github.com/vamped-io/vamped/blob/main/docs/architecture.md#6-the-preview-service-nodejs).
+- **A standalone preview service** (`service: true`, needs `@astrojs/node`). It builds the preview as a Node server you run on its own hostname, so editors can use the deployed CMS with a live preview. The CMS is then built with `VITE_VISUAL_PREVIEW_URL` set to that server, and the server is told which CMS origins to accept. The details are in the [architecture notes](https://github.com/vamped-hq/vamped/blob/main/docs/architecture.md#6-the-preview-service-nodejs).
 
 On a deployed `/admin` without a preview service, the visual editor still offers the block structure and the inspector, and the preview pane says how to start the service.
 

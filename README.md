@@ -36,7 +36,9 @@ npm install @vamped/editor@0.2.0 && rm -r vendor
 
 ## Deployment
 
-Every push to `main` (CMS saves included) runs `.github/workflows/deploy.yml`: `npm ci`, `astro check`, `astro build`, then GitHub Pages serves `dist/` at https://vamped-io.github.io/. The repository is named `vamped-io.github.io` because the editor needs the site at the root of its domain (`base: '/'`); with a custom domain later, set it under **Settings → Pages** and change `site` in `astro.config.mjs`.
+Every push to `main` (CMS saves included) runs `.github/workflows/deploy.yml`: `npm ci`, `astro check`, `astro build`, then GitHub Pages serves `dist/` at https://vamped.dev/ (the custom domain, set under **Settings → Pages**), and at https://vamped-hq.github.io/ until its DNS is in place. The repository is named `vamped-hq.github.io` so that the github.io address also serves the site from the root, which the editor needs (`base: '/'`).
+
+DNS for `vamped.dev` at the registrar: A records `185.199.108.153`, `185.199.109.153`, `185.199.110.153`, `185.199.111.153` for the domain itself, a CNAME `www` → `vamped-hq.github.io`, and the TXT record GitHub shows under the organisation's **Settings → Pages** to verify the domain.
 
 **Signing in to the deployed CMS** (`/admin/`): with a GitHub access token (fine-grained, **Contents: read and write** on this repository). On localhost, Sveltia also offers **Work with Local Repository** (Chrome or Edge).
 
@@ -44,6 +46,6 @@ Every push to `main` (CMS saves included) runs `.github/workflows/deploy.yml`: `
 
 1. Deploy it ([setup](https://sveltiacms.app/en/docs/additions/setup)).
 2. In `public/admin/config.yml`, uncomment `auth_type: additions` and set `base_url` to the Worker's URL.
-3. Open https://vamped-io.github.io/admin/, choose **Use Admin Secret**, and run the setup wizard: first admin, GitHub App (install it on this repository only), and add `localhost` under **Domains** to sign in from `npm run dev`.
+3. Open https://vamped.dev/admin/, choose **Use Admin Secret**, and run the setup wizard: first admin, GitHub App (install it on this repository only), and add `localhost` under **Domains** to sign in from `npm run dev`.
 
 The live preview of the visual editor needs the Astro dev server (`npm run dev`), so edit with the live preview locally; saves go to the same repository. On the deployed CMS the visual editor shows the structure and the inspector without the preview (not tested yet on this site).
