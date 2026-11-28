@@ -1,0 +1,62 @@
+---
+import type { BlockProps } from '../../lib/blocks';
+import { fieldAttrs } from '../../lib/visual-editing';
+import Bat from '../Bat.astro';
+import CodeBlock from '../CodeBlock.astro';
+import Icon from '../Icon.astro';
+type Props = BlockProps<'steps'>;
+const { anchor, eyebrow, heading, text, items, code, note, link } = Astro.props;
+const f = fieldAttrs(Astro.locals);
+---
+<section class="section band" id={anchor || undefined}>
+  <div class="container">
+    <header class="section-head">
+      {eyebrow && <p class="eyebrow" {...f('eyebrow')}>{eyebrow}</p>}
+      <h2 {...f('heading')}>{heading}</h2>
+      {text && <p class="lede" {...f('text')}>{text}</p>}
+    </header>
+    <ol class="steps" style={`--count: ${items.length}`}>
+      {items.map((item, i) => (
+        <li {...f(`items.${i}`)}>
+          <span class="number" aria-hidden="true">{String(i + 1).padStart(2, '0')}</span>
+          <h3 {...f(`items.${i}.title`)}>{item.title}</h3>
+          <p {...f(`items.${i}.text`)}>{item.text}</p>
+          {i === 1 && <Bat class="flyer" />}
+        </li>
+      ))}
+    </ol>
+    {code.length > 0 && (
+      <div class:list={['code', { pair: code.length > 1 }]}>
+        <div>
+          <CodeBlock label={code[0]!.label} code={code[0]!.code} attrs={f('code.0')} />
+          {(note || link) && (
+            <p class="note">
+              {note && <span {...f('note')}>{note}</span>}
+              {link && <a href={link.href} {...f('link')}>{link.text}<Icon name="arrow" /></a>}
+            </p>
+          )}
+        </div>
+        {code.slice(1).map((card, i) => <CodeBlock label={card.label} code={card.code} attrs={f(`code.${i + 1}`)} />)}
+      </div>
+    )}
+  </div>
+</section>
+<style>
+  .steps { position: relative; display: grid; grid-template-columns: repeat(var(--count), minmax(0, 1fr)); gap: 32px; margin: 0; padding: 0; list-style: none; }
+  .steps::before { content: ''; position: absolute; top: 28px; left: calc(50% / var(--count)); right: calc(50% / var(--count)); border-top: 2px dashed var(--line); }
+  li { position: relative; text-align: center; }
+  .number { position: relative; display: grid; width: 56px; height: 56px; place-items: center; margin: 0 auto 20px; border: 1px solid var(--line); border-radius: var(--radius); background: var(--bg); color: var(--accent); font-family: var(--font-display); font-size: 1.5rem; }
+  h3 { font-size: 1.5rem; }
+  li p { max-width: 18rem; margin: 12px auto 0; color: var(--muted); font-size: 0.875rem; line-height: 1.7; }
+  li :global(.flyer) { position: absolute; right: -36px; top: 0; width: 56px; color: var(--accent); rotate: -12deg; }
+  .code { display: grid; gap: 20px; max-width: 56rem; margin: 40px auto 0; align-items: start; }
+  .code.pair { grid-template-columns: 0.85fr 1.15fr; }
+  .note { display: flex; flex-direction: column; margin-top: 16px; padding-inline: 8px; color: var(--muted); font-size: 0.875rem; }
+  .note a { display: inline-flex; min-height: 44px; align-items: center; gap: 8px; color: var(--accent); font-weight: 600; text-decoration: none; }
+  .note a :global(.icon) { width: 16px; height: 16px; }
+  @media (max-width: 800px) {
+    .steps { grid-template-columns: 1fr; }
+    .steps::before, li :global(.flyer) { display: none; }
+    .code.pair { grid-template-columns: 1fr; }
+  }
+</style>

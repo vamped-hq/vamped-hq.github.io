@@ -1,0 +1,12 @@
+---
+import type { Link } from '@vamped/editor/blocks';
+import Icon from './Icon.astro';
+interface Props { link: Link; variant?: 'primary' | 'secondary'; arrow?: boolean; attrs?: Record<string, string> }
+const { link, variant = 'primary', arrow = false, attrs = {} } = Astro.props;
+const github = /^https:\/\/github\.com\//.test(link.href);
+---
+<a class={`button button-${variant}`} href={link.href} {...(link.newTab ? { target: '_blank', rel: 'noopener' } : {})} {...attrs}>
+  {github && <Icon name="github" />}
+  {link.text}
+  {link.newTab ? <><Icon name="external" /><span class="visually-hidden">(opens in a new tab)</span></> : arrow && <Icon name="arrow" />}
+</a>

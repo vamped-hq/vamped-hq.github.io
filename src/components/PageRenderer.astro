@@ -1,0 +1,20 @@
+---
+import { registry, type BlockType } from '../lib/blocks';
+import { components } from './blocks';
+
+interface Props { sections?: { id: string; type: string; props: Record<string, unknown> }[] }
+const { sections = [] } = Astro.props;
+const editing = Astro.locals.visualEditing === true;
+---
+{editing && sections.length === 0 && <div data-ve-empty>This page is empty</div>}
+{
+  sections.map((section) => {
+    const Component = components[section.type as BlockType];
+    if (!editing) return Component && <Component {...section.props} />;
+    return (
+      <div data-ve-block={section.id} data-ve-type={section.type} data-ve-label={registry.get(section.type)?.label ?? section.type}>
+        {Component && <Component {...section.props} />}
+      </div>
+    );
+  })
+}

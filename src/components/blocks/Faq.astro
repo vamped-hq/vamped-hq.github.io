@@ -1,0 +1,33 @@
+---
+import type { BlockProps } from '../../lib/blocks';
+import { fieldAttrs } from '../../lib/visual-editing';
+type Props = BlockProps<'faq'>;
+const { anchor, eyebrow, heading, items } = Astro.props;
+const f = fieldAttrs(Astro.locals);
+---
+<section class="section" id={anchor || undefined}>
+  <div class="container narrow">
+    <header class="section-head">
+      {eyebrow && <p class="eyebrow" {...f('eyebrow')}>{eyebrow}</p>}
+      <h2 {...f('heading')}>{heading}</h2>
+    </header>
+    <div class="list">
+      {items.map((item, i) => (
+        <details open={i === 0} {...f(`items.${i}`)}>
+          <summary><span {...f(`items.${i}.question`)}>{item.question}</span><span class="sign" aria-hidden="true"></span></summary>
+          <p {...f(`items.${i}.answer`)}>{item.answer}</p>
+        </details>
+      ))}
+    </div>
+  </div>
+</section>
+<style>
+  .narrow { max-width: 48rem; }
+  .list { border-block: 1px solid var(--line); }
+  details + details { border-top: 1px solid var(--line); }
+  summary { display: flex; min-height: 64px; align-items: center; justify-content: space-between; gap: 20px; padding-block: 20px; font-weight: 600; cursor: pointer; list-style: none; }
+  summary::-webkit-details-marker { display: none; }
+  .sign::before { content: '+'; color: var(--accent); font-size: 1.5rem; font-weight: 400; }
+  details[open] .sign::before { content: '−'; }
+  details p { padding: 0 40px 24px 0; color: var(--muted); font-size: 0.875rem; line-height: 1.75; }
+</style>

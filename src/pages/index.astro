@@ -1,0 +1,13 @@
+---
+import { getEntry } from 'astro:content';
+import Layout from '../components/Layout.astro';
+import PageRenderer from '../components/PageRenderer.astro';
+import { getSettings } from '../lib/content';
+
+const page = await getEntry('pages', 'home');
+if (!page) throw new Error('src/content/pages/home.yml is missing');
+const settings = await getSettings();
+---
+<Layout title={page.data.title} description={page.data.description} settings={settings}>
+  <PageRenderer sections={page.data.sections} />
+</Layout>

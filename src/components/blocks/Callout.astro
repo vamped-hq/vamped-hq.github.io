@@ -1,0 +1,33 @@
+---
+import type { BlockProps } from '../../lib/blocks';
+import { fieldAttrs } from '../../lib/visual-editing';
+import Bat from '../Bat.astro';
+import ButtonLink from '../ButtonLink.astro';
+import Icon from '../Icon.astro';
+type Props = BlockProps<'callout'>;
+const { anchor, badge, heading, text, button } = Astro.props;
+const f = fieldAttrs(Astro.locals);
+---
+<section class="callout-section" id={anchor || undefined}>
+  <div class="container">
+    <div class="panel">
+      <Bat pose="block" class="side bat-tilt" />
+      <span class="sparkle" aria-hidden="true">✧</span>
+      {badge && <p class="badge gold"><Icon name="star" /><span {...f('badge')}>{badge}</span></p>}
+      <h2 {...f('heading')}>{heading}</h2>
+      {text && <p class="text" {...f('text')}>{text}</p>}
+      {button && <ButtonLink link={button} attrs={f('button')} />}
+    </div>
+  </div>
+</section>
+<style>
+  .callout-section { scroll-margin-top: 24px; }
+  .panel { position: relative; overflow: hidden; padding: clamp(48px, 7vw, 64px) 24px; border: 1px solid var(--line); border-radius: var(--radius-lg); background: var(--surface); text-align: center; }
+  .gold { color: var(--gold); }
+  .gold :global(.icon) { width: 14px; height: 14px; }
+  h2 { margin-top: 20px; font-size: clamp(2.25rem, 4.5vw, 2.875rem); }
+  .text { max-width: 32rem; margin: 16px auto 28px; color: var(--muted); line-height: 1.75; }
+  .panel :global(.side) { position: absolute; left: -20px; bottom: 20px; width: 144px; color: var(--accent); rotate: -12deg; }
+  .sparkle { position: absolute; right: 48px; top: 40px; color: var(--gold); font-size: 1.875rem; }
+  @media (max-width: 800px) { .panel :global(.side), .sparkle { display: none; } }
+</style>

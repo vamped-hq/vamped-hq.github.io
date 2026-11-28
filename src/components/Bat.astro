@@ -1,0 +1,24 @@
+---
+/** The mascot: a small vampire bat. Its body takes the text colour (`color`); `pose` adds a prop. */
+interface Props { pose?: 'hanging' | 'cursor' | 'block' | 'peek'; class?: string }
+const { pose = 'hanging', class: className } = Astro.props;
+---
+<svg class:list={['bat', className]} viewBox="0 0 120 80" aria-hidden="true">
+  <path d="M53 37C37 14 18 15 4 9c4 13 3 27 0 39 12-6 19-2 23 8 7-6 16-3 22 5M67 37C83 14 102 15 116 9c-4 13-3 27 0 39-12-6-19-2-23 8-7-6-16-3-22 5" fill="currentColor" />
+  <path d="M43 33 42 10 57 22h8L79 10l-2 24c10 14 4 39-17 39S33 47 43 33" fill="currentColor" />
+  <ellipse cx="50" cy="41" rx="4" ry="6" class="eye" /><ellipse cx="70" cy="41" rx="4" ry="6" class="eye" />
+  <circle cx="51" cy="42" r="2" class="pupil" /><circle cx="69" cy="42" r="2" class="pupil" />
+  <path d="m53 53 4 8 3-7 3 7 4-8" class="fangs" />
+  <ellipse cx="41" cy="50" rx="5" ry="3" class="cheek" /><ellipse cx="79" cy="50" rx="5" ry="3" class="cheek" />
+  {pose === 'cursor' && <path d="m88 42 3 27 7-8 10 1Z" class="prop" stroke-width="2" />}
+  {pose === 'block' && <rect x="37" y="58" width="48" height="18" rx="4" class="prop" />}
+  {pose === 'peek' && <path d="M30 72h60" class="ledge" stroke-width="8" stroke-linecap="round" />}
+</svg>
+<style>
+  .bat { flex-shrink: 0; }
+  .eye, .fangs { fill: var(--night-ink); }
+  .pupil { fill: var(--night-surface); }
+  .cheek { fill: color-mix(in srgb, var(--brand) 60%, var(--night-ink)); }
+  .prop { fill: var(--night-gold); stroke: var(--night-surface); }
+  .ledge { stroke: var(--accent); }
+</style>

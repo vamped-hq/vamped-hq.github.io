@@ -1,0 +1,141 @@
+title: vamped editor
+description: 'The open-source visual editor for Astro and Sveltia CMS: build with blocks, click to edit, and see every change live.'
+sections:
+  - id: hero-v4mp3d
+    props:
+      badge:
+        href: '#open-source'
+        text: Open source. Unreasonably alive.
+      heading: Your content. With a little
+      highlight: more bite.
+      note: Free & open source · No database · Your repo, your rules
+      preview: true
+      previewHint: Go on, click the heading. This little preview bites back.
+      primary:
+        href: '#how-it-works'
+        text: Get started
+      secondary:
+        href: https://github.com/vamped-io/vamped
+        newTab: true
+        text: View on GitHub
+      tagline: Give your static site a bite of visual editing.
+      text: Build with blocks. Click to edit. See every change, live. The open-source visual editor for Astro and Sveltia CMS.
+    type: hero
+  - id: tools-c0ven5
+    props:
+      caption: A natural fit for your favourite tools
+      items:
+        - name: Astro
+        - name: Sveltia CMS
+        - name: GitHub
+        - name: GitLab
+        - name: Gitea
+    type: tools
+  - id: features-f4ngs1
+    props:
+      anchor: features
+      eyebrow: Less friction. More fangs.
+      heading: Sink your teeth into your content.
+      items:
+        - icon: cursor
+          subtitle: Click any text. Make it yours.
+          text: Edit real Astro components right in the preview. Even unsaved changes look exactly like your published page.
+          title: Love at first click.
+        - icon: blocks
+          subtitle: Your blocks. In your order.
+          text: Build pages from reusable blocks with stable IDs. Drag, drop and rearrange without the fragile magic.
+          title: A little less hocus-pocus.
+        - icon: file
+          subtitle: Just your content, in your repo.
+          text: Content lives in readable YAML files. Version it, review it and take it anywhere.
+          title: No database. Not even a coffin.
+        - icon: branch
+          subtitle: Every Sveltia backend is welcome.
+          text: GitHub, GitLab, Gitea/Forgejo or Sveltia CMS Additions. Keep the workflow you already love.
+          title: Plays well with your coven.
+        - icon: palette
+          subtitle: Your design system, made visual.
+          text: Tweak colours, typefaces and corners with design tokens. Watch your real site change as you go.
+          title: A change of cape.
+        - icon: language
+          subtitle: One page. Many languages.
+          text: Edit translations with the same blocks, and keep every language in step.
+          title: Speaks your fang-uage.
+      text: All the control of a Git-based CMS. None of the “which field was that heading again?”
+    type: features
+  - id: steps-0r1g1n
+    props:
+      anchor: how-it-works
+      code:
+        - code: npm install @vamped/editor
+          label: Your terminal
+        - code: |-
+            // astro.config.mjs
+            import { defineConfig } from 'astro/config';
+            import visualEditor from '@vamped/editor';
+
+            export default defineConfig({
+              integrations: [visualEditor()],
+            });
+          label: astro.config.mjs
+      eyebrow: A very short origin story
+      heading: From static to fang-tastic.
+      items:
+        - text: Add vamped editor to your Astro project. One package, no new infrastructure.
+          title: Install the package
+        - text: Connect your components and their fields. Your design stays the source of truth.
+          title: Describe your blocks
+        - text: Open Sveltia CMS, click into your page and make yourself at home.
+          title: Edit visually
+      link:
+        href: /docs/getting-started/
+        text: Read the getting-started guide
+      note: Your site. Your components. Just a little more magic.
+      text: Three small steps. No midnight rituals required.
+    type: steps
+  - id: compare-b1t3s0
+    props:
+      after: Your page, editable
+      before: Your form fields
+      eyebrow: Same content. A whole new feeling.
+      fields:
+        - label: Heading
+          value: Good things take root.
+        - label: Description
+          value: Thoughtful objects. Naturally better living.
+        - label: Button label
+          value: Explore the collection
+      heading: Less guessing. More “that’s the one.”
+      hint: ← Drag the bat to meet your better workflow →
+      pageButton: Explore the collection
+      pageEyebrow: Form & field
+      pageHeading: Good things take root.
+      pageText: Thoughtful objects. Naturally better living.
+      text: You shouldn’t need an imagination to edit your website.
+    type: compare
+  - id: callout-1mm0rt
+    props:
+      anchor: open-source
+      badge: MIT licensed. Community spirited.
+      button:
+        href: https://github.com/vamped-io/vamped
+        newTab: true
+        text: Find us on GitHub
+      heading: Free forever, like immortality.
+      text: Open source. No subscriptions, no locked doors, no mysterious invoices. Just good tools, built in the open.
+    type: callout
+  - id: faq-cryp7s
+    props:
+      anchor: faq
+      eyebrow: A little light on the subject
+      heading: Questions from the crypt.
+      items:
+        - answer: Yes. vamped editor is made for Astro websites, so the preview uses your real Astro components instead of a look-alike renderer.
+          question: Is this just for Astro?
+        - answer: Sveltia CMS handles your content and your Git workflow. vamped editor adds a visual layer for composing blocks and editing text directly on the page.
+          question: How does it work with Sveltia CMS?
+        - answer: Anywhere that hosts an Astro site. Your published website stays static, and your content stays in your repository.
+          question: Where can I host my website?
+        - answer: 'Any Sveltia CMS backend: GitHub, GitLab, Gitea/Forgejo, or Sveltia CMS Additions.'
+          question: Which backends are supported?
+    type: faq

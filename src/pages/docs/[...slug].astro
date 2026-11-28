@@ -1,0 +1,113 @@
+---
+/** Every doc: /docs/ (index.md) and /docs/<id>/, with the sidebar, the page's headings and the next doc. */
+import type { GetStaticPaths } from 'astro';
+import { render } from 'astro:content';
+import Layout from '../../components/Layout.astro';
+import Icon from '../../components/Icon.astro';
+import { getSettings } from '../../lib/content';
+import { docGroups, docPath, getDocs, EDIT_BASE, type Doc } from '../../lib/docs';
+import '../../styles/docs.css';
+
+export const getStaticPaths = (async () => {
+  const docs = await getDocs();
+  return docs.map((doc, i) => ({
+    params: { slug: doc.id === 'index' ? undefined : doc.id },
+    props: { doc, docs, previous: docs[i - 1], next: docs[i + 1] },
+  }));
+}) satisfies GetStaticPaths;
+
+interface Props {
+  doc: Doc;
+  docs: Doc[];
+  previous?: Doc;
+  next?: Doc;
+}
+const { doc, docs, previous, next } = Astro.props;
+const { Content, headings } = await render(doc);
+const toc = headings.filter((heading) => heading.depth === 2);
+const settings = await getSettings();
+const groups = docGroups(docs);
+const here = docPath(doc);
+---
+<Layout title={doc.id === 'index' ? 'Docs' : `${doc.data.title} · Docs`} description={doc.data.description} settings={settings}>
+  <div class="container docs">
+    <aside class="sidebar" aria-label="Documentation">
+      <p class="sidebar-title"><Icon name="file" /> Documentation</p>
+      {groups.map((group) => (
+        <div class="group">
+          <p class="group-label">{group.label}</p>
+          <ul>
+            {group.docs.map((item) => (
+              <li><a href={docPath(item)} aria-current={docPath(item) === here ? 'page' : undefined}>{item.data.title}</a></li>
+            ))}
+          </ul>
+        </div>
+      ))}
+    </aside>
+
+    <details class="mobile-menu">
+      <summary>Documentation menu <span aria-hidden="true">▾</span></summary>
+      {groups.map((group) => (
+        <div class="group">
+          <p class="group-label">{group.label}</p>
+          <ul>
+            {group.docs.map((item) => (
+              <li><a href={docPath(item)} aria-current={docPath(item) === here ? 'page' : undefined}>{item.data.title}</a></li>
+            ))}
+          </ul>
+        </div>
+      ))}
+    </details>
+
+    <article class="article">
+      <header class="article-head">
+        <p class="eyebrow">{groups.find((group) => group.section === doc.data.section)?.label}</p>
+        <h1>{doc.data.title}</h1>
+        {doc.data.description && <p class="summary">{doc.data.description}</p>}
+      </header>
+      <div class="prose" data-prose>
+        <Content />
+      </div>
+      <footer class="article-foot">
+        <a class="edit" href={`${EDIT_BASE}/${doc.id}.md`}><Icon name="github" />Edit this page on GitHub</a>
+        <nav class="pager" aria-label="Previous and next page">
+          {previous ? (
+            <a class="prev" href={docPath(previous)}><span>Previous</span>{previous.data.title}</a>
+          ) : <span />}
+          {next && <a class="next" href={docPath(next)}><span>Next</span>{next.data.title}</a>}
+        </nav>
+      </footer>
+    </article>
+
+    {toc.length > 1 && (
+      <nav class="toc" aria-label="On this page">
+        <p class="toc-title">On this page</p>
+        <ul>{toc.map((heading) => <li><a href={`#${heading.slug}`}>{heading.text}</a></li>)}</ul>
+      </nav>
+    )}
+  </div>
+</Layout>
+
+<script>
+  // A copy button on every code block.
+  for (const pre of document.querySelectorAll<HTMLPreElement>('[data-prose] pre')) {
+    const button = document.createElement('button');
+    button.type = 'button';
+    button.className = 'copy';
+    button.textContent = 'Copy';
+    button.setAttribute('aria-label', 'Copy the code');
+    button.addEventListener('click', async () => {
+      try {
+        await navigator.clipboard.writeText(pre.querySelector('code')?.textContent ?? '');
+        button.textContent = 'Copied!';
+      } catch {
+        button.textContent = 'Select and copy';
+      }
+      setTimeout(() => (button.textContent = 'Copy'), 2000);
+    });
+    const wrapper = document.createElement('div');
+    wrapper.className = 'code-wrap';
+    pre.replaceWith(wrapper);
+    wrapper.append(pre, button);
+  }
+</script>

@@ -1,0 +1,25 @@
+tokens:
+  brand: '#ff4d5e'
+  onBrand: '#24121e'
+  nightBg: '#1a1025'
+  nightSurface: '#251733'
+  nightInk: '#f6f1ff'
+  nightMuted: '#bfb0cf'
+  nightLine: '#42304f'
+  nightAccent: '#c9b8ff'
+  nightGold: '#f5c451'
+  dayBg: '#f5f0fc'
+  daySurface: '#eae0f4'
+  dayInk: '#2c1b3a'
+  dayMuted: '#60506f'
+  dayLine: '#d2c2e0'
+  dayAccent: '#6c459d'
+  dayGold: '#806012'
+  codeBg: '#19121f'
+  codeInk: '#eee5fa'
+  fontBody: dmSans
+  fontDisplay: fraunces
+  radiusSm: 10
+  radius: 16
+  radiusLg: 24
+  container: 1160

@@ -1,0 +1,38 @@
+---
+import type { BlockProps } from '../../lib/blocks';
+import { fieldAttrs } from '../../lib/visual-editing';
+import Icon from '../Icon.astro';
+type Props = BlockProps<'features'>;
+const { anchor, eyebrow, heading, text, items } = Astro.props;
+const f = fieldAttrs(Astro.locals);
+---
+<section class="section" id={anchor || undefined}>
+  <div class="container">
+    <header class="section-head">
+      {eyebrow && <p class="eyebrow" {...f('eyebrow')}>{eyebrow}</p>}
+      <h2 {...f('heading')}>{heading}</h2>
+      {text && <p class="lede" {...f('text')}>{text}</p>}
+    </header>
+    <ul class="grid">
+      {items.map((item, i) => (
+        <li class="card" {...f(`items.${i}`)}>
+          <span class="icon-box" {...f(`items.${i}.icon`)}><Icon name={item.icon} /></span>
+          <h3 {...f(`items.${i}.title`)}>{item.title}</h3>
+          {item.subtitle && <p class="subtitle" {...f(`items.${i}.subtitle`)}>{item.subtitle}</p>}
+          <p class="text" {...f(`items.${i}.text`)}>{item.text}</p>
+        </li>
+      ))}
+    </ul>
+  </div>
+</section>
+<style>
+  .grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; margin: 0; padding: 0; list-style: none; }
+  .card { padding: 28px; border: 1px solid var(--line); border-radius: var(--radius); background: var(--surface); box-shadow: inset 0 1px 0 color-mix(in srgb, var(--ink) 3%, transparent); transition: transform 0.2s, border-color 0.2s; }
+  .card:hover { transform: translateY(-4px); border-color: var(--accent); }
+  .icon-box { display: inline-grid; width: 44px; height: 44px; place-items: center; margin-bottom: 24px; border: 1px solid var(--line); border-radius: var(--radius-sm); background: var(--bg); color: var(--accent); }
+  h3 { font-size: 1.4375rem; line-height: 1.25; }
+  .subtitle { margin: 12px 0; color: var(--accent); font-size: 0.875rem; font-weight: 600; }
+  .text { color: var(--muted); font-size: 0.875rem; line-height: 1.7; }
+  @media (max-width: 1000px) { .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  @media (max-width: 640px) { .grid { grid-template-columns: 1fr; } }
+</style>

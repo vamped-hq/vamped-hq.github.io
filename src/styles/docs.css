@@ -1,0 +1,318 @@
+/* The documentation: sidebar, article and Markdown. Tokens only (src/lib/design-tokens.ts). */
+.docs {
+  display: grid;
+  grid-template-columns: 220px minmax(0, 1fr) 200px;
+  gap: 48px;
+  align-items: start;
+  padding-block: 32px 96px;
+}
+.docs .sidebar,
+.docs .toc {
+  position: sticky;
+  top: 24px;
+  max-height: calc(100vh - 48px);
+  overflow-y: auto;
+  font-size: 0.875rem;
+}
+.sidebar-title {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 20px;
+  color: var(--accent);
+  font-weight: 700;
+}
+.docs .group + .group {
+  margin-top: 24px;
+}
+.group-label,
+.toc-title {
+  margin-bottom: 8px;
+  color: var(--muted);
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+.docs ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.sidebar a,
+.mobile-menu a {
+  display: flex;
+  min-height: 36px;
+  align-items: center;
+  padding: 4px 12px;
+  border-left: 2px solid var(--line);
+  text-decoration: none;
+}
+.sidebar a:hover,
+.mobile-menu a:hover {
+  border-left-color: var(--accent);
+  color: var(--accent);
+}
+.sidebar a[aria-current='page'],
+.mobile-menu a[aria-current='page'] {
+  border-left-color: var(--brand);
+  color: var(--accent);
+  font-weight: 700;
+}
+.mobile-menu {
+  display: none;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--surface);
+}
+.mobile-menu summary {
+  display: flex;
+  min-height: 48px;
+  align-items: center;
+  justify-content: space-between;
+  padding-inline: 16px;
+  font-weight: 700;
+  cursor: pointer;
+  list-style: none;
+}
+.mobile-menu summary::-webkit-details-marker {
+  display: none;
+}
+.mobile-menu .group {
+  padding: 0 16px 16px;
+}
+.toc a {
+  display: block;
+  padding-block: 6px;
+  color: var(--muted);
+  text-decoration: none;
+}
+.toc a:hover {
+  color: var(--accent);
+}
+
+.article {
+  min-width: 0;
+  max-width: 46rem;
+}
+.article-head h1 {
+  font-size: clamp(2.25rem, 5vw, 3rem);
+}
+.article-head .summary {
+  margin-top: 16px;
+  color: var(--muted);
+  font-size: 1.125rem;
+  line-height: 1.6;
+}
+.article-head {
+  padding-bottom: 28px;
+  margin-bottom: 32px;
+  border-bottom: 1px solid var(--line);
+}
+.article-foot {
+  margin-top: 56px;
+  padding-top: 24px;
+  border-top: 1px solid var(--line);
+}
+.edit {
+  display: inline-flex;
+  min-height: 44px;
+  align-items: center;
+  gap: 8px;
+  color: var(--muted);
+  font-size: 0.875rem;
+  text-decoration: none;
+}
+.edit:hover {
+  color: var(--accent);
+}
+.pager {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+  margin-top: 24px;
+}
+.pager a {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 16px 20px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--surface);
+  font-weight: 700;
+  text-decoration: none;
+  transition: border-color 0.2s;
+}
+.pager a:hover {
+  border-color: var(--accent);
+}
+.pager span {
+  color: var(--muted);
+  font-size: 0.75rem;
+  font-weight: 400;
+}
+.pager .next {
+  grid-column: 2;
+  text-align: right;
+}
+
+/* Markdown */
+.prose {
+  --astro-code-foreground: var(--code-ink);
+  --astro-code-background: var(--code-bg);
+  --astro-code-token-keyword: var(--night-accent);
+  --astro-code-token-constant: var(--night-gold);
+  --astro-code-token-string: var(--night-gold);
+  --astro-code-token-string-expression: var(--night-gold);
+  --astro-code-token-comment: color-mix(in srgb, var(--code-ink) 60%, var(--code-bg));
+  --astro-code-token-function: color-mix(in srgb, var(--brand) 55%, var(--code-ink));
+  --astro-code-token-parameter: var(--code-ink);
+  --astro-code-token-punctuation: color-mix(in srgb, var(--code-ink) 80%, var(--code-bg));
+  --astro-code-token-link: var(--night-accent);
+  line-height: 1.75;
+}
+.prose > * + * {
+  margin-top: 1.1em;
+}
+.prose h2 {
+  margin-top: 2.2em;
+  font-size: 1.75rem;
+  scroll-margin-top: 24px;
+}
+.prose h3 {
+  margin-top: 1.8em;
+  font-size: 1.25rem;
+  scroll-margin-top: 24px;
+}
+.prose h2 + *,
+.prose h3 + * {
+  margin-top: 0.75em;
+}
+.prose a {
+  color: var(--accent);
+  text-decoration-color: color-mix(in srgb, var(--accent) 45%, transparent);
+  text-underline-offset: 3px;
+}
+.prose a:hover {
+  text-decoration-color: currentColor;
+}
+.prose ul,
+.prose ol {
+  padding-left: 1.4em;
+}
+.prose li + li {
+  margin-top: 0.35em;
+}
+.prose li::marker {
+  color: var(--accent);
+}
+.prose strong {
+  font-weight: 700;
+}
+.prose :not(pre) > code {
+  padding: 0.15em 0.4em;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  background: var(--surface);
+  font-family: var(--font-mono);
+  font-size: 0.875em;
+  overflow-wrap: anywhere;
+}
+.prose pre {
+  overflow-x: auto;
+  padding: 20px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  font-family: var(--font-mono);
+  font-size: 0.875rem;
+  line-height: 1.7;
+}
+.prose .code-wrap {
+  position: relative;
+}
+.prose .code-wrap .copy {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  min-height: 32px;
+  padding: 0 12px;
+  border: 1px solid color-mix(in srgb, var(--code-ink) 20%, transparent);
+  border-radius: 999px;
+  background: var(--code-bg);
+  color: var(--code-ink);
+  font-size: 0.75rem;
+  cursor: pointer;
+  opacity: 0;
+  transition: opacity 0.2s;
+}
+.prose .code-wrap:hover .copy,
+.prose .code-wrap .copy:focus-visible {
+  opacity: 1;
+}
+@media (hover: none) {
+  .prose .code-wrap .copy {
+    opacity: 1;
+  }
+}
+.prose blockquote {
+  margin-inline: 0;
+  padding: 16px 20px;
+  border: 1px solid var(--line);
+  border-left: 4px solid var(--accent);
+  border-radius: var(--radius-sm);
+  background: var(--surface);
+}
+.prose blockquote > * + * {
+  margin-top: 0.75em;
+}
+.prose table {
+  display: block;
+  overflow-x: auto;
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.875rem;
+}
+.prose th,
+.prose td {
+  padding: 10px 12px;
+  border-bottom: 1px solid var(--line);
+  text-align: left;
+  vertical-align: top;
+}
+.prose th {
+  color: var(--muted);
+  font-weight: 700;
+}
+.prose td code {
+  overflow-wrap: normal;
+}
+.prose td:first-child {
+  white-space: nowrap;
+}
+.prose hr {
+  border: 0;
+  border-top: 1px solid var(--line);
+}
+
+@media (max-width: 1100px) {
+  .docs {
+    grid-template-columns: 200px minmax(0, 1fr);
+  }
+  .docs .toc {
+    display: none;
+  }
+}
+@media (max-width: 800px) {
+  .docs {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 24px;
+    padding-top: 8px;
+  }
+  .docs .sidebar {
+    display: none;
+  }
+  .mobile-menu {
+    display: block;
+  }
+}

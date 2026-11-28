@@ -1,0 +1,154 @@
+---
+/**
+ * A small, working picture of the visual editor: page structure, a live page with an editable
+ * heading, and block settings. Its frame uses the code colours, the page inside it the day theme.
+ */
+import Bat from './Bat.astro';
+import Icon from './Icon.astro';
+const blocks = ['Hero', 'Our story', 'The collection', 'Newsletter'];
+const swatches = [
+  { name: 'Moss', value: 'oklch(45% 0.06 130)' },
+  { name: 'Clay', value: 'oklch(47% 0.09 25)' },
+  { name: 'Ink', value: 'oklch(47% 0.08 270)' },
+];
+---
+<div class="mock" data-mock>
+  <Bat pose="cursor" class="perch bat-tilt" />
+  <div class="window">
+    <div class="chrome">
+      <span class="lights" aria-hidden="true"><i></i><i></i><i></i></span>
+      <span class="url">your-site.com/admin</span>
+      <span aria-hidden="true">↗</span>
+    </div>
+    <div class="toolbar">
+      <span class="crumb"><Bat class="mini" /><b>vamped</b><span class="path">/ Pages / Home</span></span>
+      <span class="status" data-status aria-live="polite">● Unsaved changes</span>
+    </div>
+    <div class="body">
+      <aside class="panel structure" aria-label="Page structure (illustration)">
+        <p class="panel-title">Page structure</p>
+        <ul>{blocks.map((block, i) => <li class:list={{ selected: i === 0 }}><span aria-hidden="true">⠿</span><Icon name={i === 0 ? 'blocks' : 'file'} />{block}</li>)}</ul>
+        <p class="tip">Drag blocks to reorder. Try it. No fangs attached.</p>
+      </aside>
+      <div class="stage">
+        <div class="page">
+          <div class="page-nav"><b>form &amp; field</b><span>Our story · Collection · Get in touch</span></div>
+          <div class="page-hero">
+            <div>
+              <p class="kicker">Rooted in the everyday</p>
+              <div class="editing">
+                <span class="tag">Hero · heading</span>
+                <h3 contenteditable="plaintext-only" spellcheck="false" aria-label="Edit the heading of the example page" data-mock-heading>Good things take root.</h3>
+                <span class="you"><Icon name="cursor" />You</span>
+              </div>
+              <p class="lead">Thoughtful objects for a slower, greener kind of living.</p>
+              <span class="page-button" data-mock-button>Explore the collection ↗</span>
+            </div>
+            <div class="arch" aria-hidden="true"><span>Naturally better.</span></div>
+          </div>
+        </div>
+      </div>
+      <aside class="panel settings" aria-label="Block settings (illustration)">
+        <p class="panel-title">Block settings</p>
+        <label for="mock-heading">Heading</label>
+        <textarea id="mock-heading" rows="3" data-mock-field>Good things take root.</textarea>
+        <p class="label">Theme colour</p>
+        <div class="swatches">
+          {swatches.map((swatch, i) => (
+            <button type="button" aria-label={`Use ${swatch.name}`} aria-pressed={i === 0 ? 'true' : 'false'} data-swatch={swatch.value}><span style={`background:${swatch.value}`}></span></button>
+          ))}
+        </div>
+        <p class="aside-note">✧ Real components. Really editable.</p>
+      </aside>
+    </div>
+    <div class="footerbar"><span><i class="live"></i>Live preview connected</span><span>Astro + Sveltia CMS</span></div>
+  </div>
+</div>
+
+<script>
+  for (const mock of document.querySelectorAll<HTMLElement>('[data-mock]')) {
+    const heading = mock.querySelector<HTMLElement>('[data-mock-heading]')!;
+    const field = mock.querySelector<HTMLTextAreaElement>('[data-mock-field]')!;
+    const button = mock.querySelector<HTMLElement>('[data-mock-button]')!;
+    const status = mock.querySelector<HTMLElement>('[data-status]')!;
+    const changed = () => (status.textContent = '● Unsaved changes');
+    heading.addEventListener('input', () => ((field.value = heading.textContent ?? ''), changed()));
+    field.addEventListener('input', () => ((heading.textContent = field.value), changed()));
+    for (const swatch of mock.querySelectorAll<HTMLButtonElement>('[data-swatch]')) {
+      swatch.addEventListener('click', () => {
+        button.style.background = swatch.dataset.swatch!;
+        for (const other of mock.querySelectorAll('[data-swatch]')) other.setAttribute('aria-pressed', String(other === swatch));
+        changed();
+      });
+    }
+  }
+</script>
+
+<style>
+  .mock { position: relative; max-width: 1120px; margin: 64px auto 0; text-align: left; }
+  .mock :global(.perch) { position: absolute; right: 36px; top: -56px; z-index: 2; width: 144px; color: var(--accent); rotate: 12deg; }
+  .window { overflow: hidden; border: 1px solid color-mix(in srgb, var(--code-ink) 30%, var(--code-bg)); border-radius: var(--radius-sm); background: var(--code-bg); color: var(--code-ink); font-size: 0.75rem; box-shadow: 0 30px 100px color-mix(in srgb, var(--night-bg) 45%, transparent); }
+  .chrome, .toolbar, .footerbar { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 8px 16px; border-bottom: 1px solid color-mix(in srgb, var(--code-ink) 15%, var(--code-bg)); }
+  .chrome { min-height: 44px; background: color-mix(in srgb, var(--code-ink) 8%, var(--code-bg)); }
+  .lights { display: flex; gap: 6px; }
+  .lights i { width: 10px; height: 10px; border-radius: 50%; background: var(--brand); }
+  .lights i:nth-child(2) { background: var(--night-gold); }
+  .lights i:nth-child(3) { background: var(--night-accent); }
+  .url { padding: 4px 40px; border-radius: 6px; background: var(--code-bg); }
+  .toolbar { min-height: 48px; }
+  .crumb { display: flex; align-items: center; gap: 8px; }
+  .crumb :global(.mini) { width: 28px; color: var(--night-accent); }
+  .path, .tip, .aside-note, .footerbar { color: color-mix(in srgb, var(--code-ink) 72%, var(--code-bg)); }
+  .body { display: flex; min-height: 420px; }
+  .panel { width: 176px; flex-shrink: 0; padding: 16px; }
+  .structure { border-right: 1px solid color-mix(in srgb, var(--code-ink) 15%, var(--code-bg)); }
+  .settings { border-left: 1px solid color-mix(in srgb, var(--code-ink) 15%, var(--code-bg)); }
+  .panel-title { margin-bottom: 20px; font-weight: 600; }
+  .structure ul { margin: 0; padding: 0; list-style: none; }
+  .structure li { display: flex; min-height: 40px; align-items: center; gap: 8px; margin-block: 4px; padding-inline: 8px; border-radius: 8px; }
+  .structure li :global(.icon) { width: 14px; height: 14px; }
+  .structure li.selected { background: color-mix(in srgb, var(--night-accent) 22%, var(--code-bg)); color: var(--night-ink); }
+  .tip { margin-top: 32px; line-height: 1.6; }
+  .settings label, .label { display: block; margin: 0 0 8px; }
+  .label { margin-top: 24px; }
+  textarea { width: 100%; resize: none; padding: 8px; border: 1px solid color-mix(in srgb, var(--code-ink) 30%, var(--code-bg)); border-radius: 6px; background: color-mix(in srgb, var(--code-ink) 6%, var(--code-bg)); color: var(--code-ink); font: inherit; font-size: 0.875rem; }
+  .swatches { display: flex; gap: 4px; }
+  .swatches button { display: grid; width: 40px; height: 44px; place-items: center; padding: 0; border: 0; background: none; cursor: pointer; }
+  .swatches span { width: 24px; height: 24px; border-radius: 50%; }
+  .swatches [aria-pressed='true'] span { box-shadow: 0 0 0 2px var(--code-bg), 0 0 0 4px var(--night-accent); }
+  .aside-note { margin-top: 28px; padding: 12px; border: 1px solid color-mix(in srgb, var(--code-ink) 20%, var(--code-bg)); border-radius: 8px; line-height: 1.6; }
+  .stage { flex: 1; min-width: 0; padding: 20px; background: color-mix(in srgb, var(--day-surface) 70%, var(--day-bg)); }
+  .page { height: 100%; overflow: hidden; border-radius: 4px; background: var(--day-bg); color: var(--day-ink); }
+  .page-nav { display: flex; align-items: center; justify-content: space-between; padding: 16px 20px; border-bottom: 1px solid var(--day-line); }
+  .page-nav b { font-family: var(--font-display); font-size: 1.125rem; }
+  .page-hero { display: grid; grid-template-columns: 1.2fr 1fr; align-items: center; gap: 12px; padding: 32px; }
+  .kicker { margin-bottom: 28px; font-size: 0.6875rem; letter-spacing: 0.18em; text-transform: uppercase; }
+  .editing { position: relative; }
+  .tag, .you { position: absolute; padding: 2px 8px; background: var(--day-accent); color: var(--day-bg); font-size: 0.6875rem; }
+  .tag { left: 0; top: -20px; border-radius: 4px 4px 0 0; }
+  .you { right: 0; bottom: -16px; display: flex; align-items: center; gap: 4px; border-radius: 4px; }
+  .you :global(.icon) { width: 12px; height: 12px; }
+  h3 { padding: 4px; border: 2px solid var(--day-accent); font-size: clamp(1.75rem, 3.6vw, 3rem); line-height: 1.1; outline: none; }
+  h3:focus { background: color-mix(in srgb, var(--day-accent) 10%, var(--day-bg)); }
+  .lead { max-width: 13rem; margin: 20px 0; color: var(--day-muted); font-size: 0.875rem; line-height: 1.6; }
+  .page-button { display: inline-flex; padding: 8px 16px; border-radius: 999px; background: oklch(45% 0.06 130); color: #fff; }
+  .arch { position: relative; height: 232px; border-radius: 999px 999px 0 0; background: linear-gradient(to top, color-mix(in srgb, var(--day-gold) 25%, var(--day-surface)) 18%, var(--day-surface) 18%); }
+  .arch::before { content: ''; position: absolute; left: 50%; bottom: 18%; translate: -50% 0; width: 56px; height: 70px; border-radius: 0 0 14px 14px; background: color-mix(in srgb, var(--brand) 45%, var(--day-gold)); }
+  .arch::after { content: ''; position: absolute; left: 50%; bottom: calc(18% + 64px); translate: -50% 0; width: 120px; height: 120px; border-radius: 50%; background: radial-gradient(circle at 35% 35%, oklch(62% 0.08 130), oklch(45% 0.06 130)); }
+  .arch span { position: absolute; right: 12px; bottom: 16px; z-index: 1; padding: 4px 12px; border-radius: 999px; background: var(--day-bg); }
+  .footerbar { border-top: 1px solid color-mix(in srgb, var(--code-ink) 15%, var(--code-bg)); border-bottom: 0; }
+  .footerbar span { display: flex; align-items: center; gap: 8px; }
+  .live { width: 6px; height: 6px; border-radius: 50%; background: oklch(80% 0.1 140); }
+  @media (max-width: 1000px) { .settings { display: none; } }
+  @media (max-width: 800px) {
+    .structure, .path, .status { display: none; }
+    .body { min-height: 0; }
+    .mock :global(.perch) { right: -8px; width: 112px; }
+    .page-hero { padding: 24px 16px; }
+  }
+  @media (max-width: 520px) {
+    .page-hero { grid-template-columns: 1fr; }
+    .arch { display: none; }
+    .page-nav span { display: none; }
+  }
+</style>

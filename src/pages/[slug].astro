@@ -1,0 +1,15 @@
+---
+import type { GetStaticPaths } from 'astro';
+import Layout from '../components/Layout.astro';
+import PageRenderer from '../components/PageRenderer.astro';
+import { getPages, getSettings } from '../lib/content';
+
+export const getStaticPaths = (async () =>
+  (await getPages()).filter((page) => page.id !== 'home').map((page) => ({ params: { slug: page.id }, props: { page } }))) satisfies GetStaticPaths;
+
+const { page } = Astro.props;
+const settings = await getSettings();
+---
+<Layout title={page.data.title} description={page.data.description} settings={settings}>
+  <PageRenderer sections={page.data.sections} />
+</Layout>

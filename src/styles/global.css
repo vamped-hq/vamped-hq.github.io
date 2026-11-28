@@ -1,0 +1,279 @@
+/*
+ * The site's base styles. Every colour, typeface, radius and the page width are design tokens
+ * (src/lib/design-tokens.ts): their defaults are declared here, the saved values from
+ * src/content/settings/design.yml override them (Layout.astro), and the rest of the CSS only reads
+ * them. Keep each default the same as in DESIGN_TOKENS.
+ */
+:root {
+  --brand: #ff4d5e;
+  --on-brand: #24121e;
+  --night-bg: #1a1025;
+  --night-surface: #251733;
+  --night-ink: #f6f1ff;
+  --night-muted: #bfb0cf;
+  --night-line: #42304f;
+  --night-accent: #c9b8ff;
+  --night-gold: #f5c451;
+  --day-bg: #f5f0fc;
+  --day-surface: #eae0f4;
+  --day-ink: #2c1b3a;
+  --day-muted: #60506f;
+  --day-line: #d2c2e0;
+  --day-accent: #6c459d;
+  --day-gold: #806012;
+  --code-bg: #19121f;
+  --code-ink: #eee5fa;
+  --font-body: 'DM Sans', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --font-display: 'Fraunces', 'Iowan Old Style', Georgia, serif;
+  --font-mono: ui-monospace, 'SF Mono', Menlo, Consolas, monospace;
+  --radius-sm: 10px;
+  --radius: 16px;
+  --radius-lg: 24px;
+  --container: 1160px;
+}
+
+/* The theme in use: night unless the visitor (or their system) picks day. */
+:root {
+  color-scheme: dark;
+  --bg: var(--night-bg);
+  --surface: var(--night-surface);
+  --ink: var(--night-ink);
+  --muted: var(--night-muted);
+  --line: var(--night-line);
+  --accent: var(--night-accent);
+  --gold: var(--night-gold);
+}
+:root[data-theme='light'] {
+  color-scheme: light;
+  --bg: var(--day-bg);
+  --surface: var(--day-surface);
+  --ink: var(--day-ink);
+  --muted: var(--day-muted);
+  --line: var(--day-line);
+  --accent: var(--day-accent);
+  --gold: var(--day-gold);
+}
+@media (prefers-color-scheme: light) {
+  :root:not([data-theme='dark']) {
+    color-scheme: light;
+    --bg: var(--day-bg);
+    --surface: var(--day-surface);
+    --ink: var(--day-ink);
+    --muted: var(--day-muted);
+    --line: var(--day-line);
+    --accent: var(--day-accent);
+    --gold: var(--day-gold);
+  }
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+html {
+  scroll-behavior: smooth;
+  -webkit-text-size-adjust: 100%;
+}
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+body {
+  margin: 0;
+  overflow-x: hidden;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--font-body);
+  font-size: 1rem;
+  line-height: 1.6;
+  transition:
+    background-color 0.3s,
+    color 0.3s;
+}
+::selection {
+  background: var(--accent);
+  color: var(--bg);
+}
+h1,
+h2,
+h3,
+p,
+ul,
+ol,
+figure,
+pre {
+  margin: 0;
+}
+h1,
+h2,
+h3 {
+  font-family: var(--font-display);
+  font-weight: 600;
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+}
+a {
+  color: inherit;
+}
+img,
+svg {
+  display: block;
+  max-width: 100%;
+}
+button {
+  font: inherit;
+  color: inherit;
+}
+:focus-visible {
+  outline: 2px solid var(--brand);
+  outline-offset: 3px;
+  border-radius: 4px;
+}
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+.skip-link {
+  position: absolute;
+  left: 16px;
+  top: -60px;
+  z-index: 50;
+  padding: 10px 16px;
+  border-radius: 999px;
+  background: var(--brand);
+  color: var(--on-brand);
+  font-weight: 700;
+  text-decoration: none;
+}
+.skip-link:focus {
+  top: 12px;
+}
+
+.container {
+  width: 100%;
+  max-width: var(--container);
+  margin-inline: auto;
+  padding-inline: 24px;
+}
+@media (max-width: 600px) {
+  .container {
+    padding-inline: 16px;
+  }
+}
+.section {
+  padding-block: clamp(72px, 9vw, 96px);
+  scroll-margin-top: 24px;
+}
+.band {
+  border-block: 1px solid var(--line);
+  background: var(--surface);
+}
+
+/* Section titles */
+.section-head {
+  max-width: 42rem;
+  margin: 0 auto 48px;
+  text-align: center;
+}
+.eyebrow {
+  margin-bottom: 16px;
+  color: var(--accent);
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+}
+.section-head h2 {
+  font-size: clamp(2.25rem, 4.5vw, 2.875rem);
+}
+.lede {
+  margin-top: 20px;
+  color: var(--muted);
+  line-height: 1.75;
+}
+
+/* Buttons */
+.button {
+  display: inline-flex;
+  min-height: 44px;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 12px 24px;
+  border: 1px solid transparent;
+  border-radius: 999px;
+  font-size: 0.875rem;
+  font-weight: 700;
+  line-height: 1.2;
+  text-decoration: none;
+  cursor: pointer;
+  transition:
+    transform 0.2s,
+    filter 0.2s,
+    border-color 0.2s;
+}
+.button:hover {
+  transform: translateY(-2px);
+}
+.button:focus-visible {
+  border-radius: 999px;
+  outline-offset: 4px;
+}
+.button-primary {
+  background: var(--brand);
+  color: var(--on-brand);
+}
+.button-primary:hover {
+  filter: brightness(1.1);
+}
+.button-secondary {
+  border-color: var(--line);
+  background: var(--surface);
+  color: var(--ink);
+}
+.button-secondary:hover {
+  border-color: var(--muted);
+}
+.button .icon {
+  width: 16px;
+  height: 16px;
+}
+
+.badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 4px 12px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  font-size: 0.75rem;
+}
+
+/* Gentle motion: the mascot tilts, the moon glows. */
+.bat-tilt {
+  transition: transform 0.3s;
+}
+.bat-tilt:hover {
+  transform: rotate(-6deg);
+}
+@keyframes moon-glow {
+  0%,
+  100% {
+    box-shadow: 0 0 45px color-mix(in srgb, var(--night-accent) 10%, transparent);
+  }
+  50% {
+    box-shadow: 0 0 75px color-mix(in srgb, var(--night-accent) 30%, transparent);
+  }
+}

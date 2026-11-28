@@ -1,0 +1,30 @@
+---
+import Icon from './Icon.astro';
+interface Props { label: string; code: string; attrs?: Record<string, string> }
+const { label, code, attrs = {} } = Astro.props;
+---
+<figure class="code-block" {...attrs}>
+  <figcaption><span>{label}</span><button type="button" data-copy aria-label={`Copy: ${label}`}><Icon name="copy" /><span data-copy-label>Copy</span></button></figcaption>
+  <pre><code>{code}</code></pre>
+</figure>
+<script>
+  for (const button of document.querySelectorAll<HTMLButtonElement>('[data-copy]')) {
+    button.addEventListener('click', async () => {
+      const label = button.querySelector('[data-copy-label]')!;
+      try {
+        await navigator.clipboard.writeText(button.closest('figure')!.querySelector('code')!.textContent ?? '');
+        label.textContent = 'Copied!';
+      } catch {
+        label.textContent = 'Select and copy';
+      }
+      setTimeout(() => (label.textContent = 'Copy'), 2000);
+    });
+  }
+</script>
+<style>
+  .code-block { overflow: hidden; border: 1px solid var(--line); border-radius: var(--radius); background: var(--code-bg); color: var(--code-ink); }
+  figcaption { display: flex; align-items: center; justify-content: space-between; padding-inline: 20px; border-bottom: 1px solid color-mix(in srgb, var(--code-ink) 12%, transparent); color: color-mix(in srgb, var(--code-ink) 78%, var(--code-bg)); font-size: 0.75rem; }
+  button { display: flex; min-height: 44px; align-items: center; gap: 8px; padding: 0; border: 0; background: none; cursor: pointer; }
+  button :global(.icon) { width: 16px; height: 16px; }
+  pre { overflow-x: auto; padding: 20px; font-family: var(--font-mono); font-size: 0.875rem; line-height: 1.75; }
+</style>

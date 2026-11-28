@@ -1,0 +1,50 @@
+---
+/**
+ * Every page, and the visual editor's preview, render inside this layout. `design` is the editor's
+ * unsaved design tokens; without it the saved ones from design.yml are used.
+ */
+import '../styles/global.css';
+import { getDesign } from '../lib/content';
+import { designCss, type Design } from '../lib/design-tokens';
+import type { SiteSettings } from '../lib/site';
+import Header from './Header.astro';
+import Footer from './Footer.astro';
+
+interface Props {
+  title: string;
+  description?: string;
+  settings: SiteSettings;
+  design?: Design;
+  locale?: string;
+  translations?: Record<string, string>;
+}
+const { title, description, settings, locale = 'en' } = Astro.props;
+const tokensCss = designCss(Astro.props.design ?? (await getDesign()));
+const fullTitle = title === settings.siteName ? title : `${title} · ${settings.siteName}`;
+// Before the page paints: the visitor's saved theme, if they picked one.
+const themeScript = `try{var t=localStorage.getItem('vamped-theme');if(t==='light'||t==='dark')document.documentElement.dataset.theme=t}catch(e){}`;
+---
+<!doctype html>
+<html lang={locale}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{fullTitle}</title>
+    {description && <meta name="description" content={description} />}
+    {Astro.site && <link rel="canonical" href={new URL(Astro.url.pathname, Astro.site).href} />}
+    <link rel="icon" href="/favicon.png" type="image/png" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400..700&family=Fraunces:opsz,wght,SOFT,WONK@9..144,500..700,30,1&display=swap" />
+    <script is:inline set:html={themeScript}></script>
+    <style is:inline set:html={tokensCss}></style>
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Skip to content</a>
+    <Header settings={settings} />
+    <main id="main">
+      <slot />
+    </main>
+    <Footer settings={settings} />
+  </body>
+</html>

@@ -1,0 +1,112 @@
+# Sveltia CMS configuration. Reference: https://sveltiacms.app/en/docs
+# The visual editor is the `visual-blocks` field type of @vamped/editor.
+
+backend:
+  name: github
+  # Your GitHub repository and branch.
+  repo: vamped-io/vamped-io.github.io
+  branch: main
+  # Sign in with a GitHub access token (fine-grained, Contents: read and write on this repository).
+  # On localhost, Sveltia also offers "Work with Local Repository", which edits this folder
+  # directly (Chrome or Edge).
+  # Sveltia CMS Additions (usernames, passwords and roles, no GitHub account needed): deploy it
+  # (https://sveltiacms.app/en/docs/additions/setup), then uncomment these two lines with its URL.
+  # auth_type: additions
+  # base_url: https://sveltia-cms-additions.example.workers.dev
+  commit_messages:
+    create: 'Create {{collection}} “{{slug}}”'
+    update: 'Update {{collection}} “{{slug}}”'
+    delete: 'Delete {{collection}} “{{slug}}”'
+    uploadMedia: 'Upload “{{path}}”'
+    deleteMedia: 'Delete “{{path}}”'
+
+media_folder: public/images
+public_folder: /images
+
+collections:
+  - name: pages
+    label: Pages
+    icon: description
+    folder: src/content/pages
+    extension: yml
+    # @vamped/editor's page format: the layout Sveltia saves, the same for every writer.
+    format: page-yaml
+    create: true
+    identifier_field: title
+    slug: '{{slug}}'
+    # The visual editor has its own live preview.
+    editor:
+      preview: false
+    fields:
+      - { name: title, label: Page title, widget: page-field }
+      - { name: description, label: SEO description, widget: page-field, multiline: true, required: false }
+      - { name: sections, label: Page content, widget: visual-blocks }
+
+  - name: settings
+    label: Site settings
+    icon: settings
+    files:
+      - name: site
+        label: Navigation & footer
+        file: src/content/settings/site.yml
+        format: yaml
+        fields:
+          - { name: siteName, label: Site name, widget: string }
+          - name: nav
+            label: Navigation
+            widget: list
+            required: false
+            fields:
+              - { name: text, label: Text, widget: string }
+              - { name: href, label: Link, widget: string }
+          - name: cta
+            label: Header button
+            widget: object
+            required: false
+            fields:
+              - { name: text, label: Text, widget: string }
+              - { name: href, label: Link, widget: string }
+          - { name: footerTagline, label: Footer tagline, widget: string, required: false }
+          - name: footerLinks
+            label: Footer links
+            widget: list
+            required: false
+            fields:
+              - { name: text, label: Text, widget: string }
+              - { name: href, label: Link, widget: string }
+          - { name: copyright, label: Copyright line, widget: string, required: false, hint: '{year} becomes the current year.' }
+          - { name: footnote, label: Footnote, widget: string, required: false }
+      # The design tokens (src/lib/design-tokens.ts): colours of both themes, typefaces, corners, width.
+      - name: design
+        label: Website design
+        file: src/content/settings/design.yml
+        format: yaml
+        # The design editor shows the real site with the unsaved tokens.
+        editor:
+          preview: false
+        fields:
+          - { name: tokens, label: Design tokens, widget: design-tokens }
+
+  # The documentation at /docs/: one Markdown file per page, in the sidebar by section and order.
+  - name: docs
+    label: Documentation
+    icon: menu_book
+    folder: src/content/docs
+    extension: md
+    format: frontmatter
+    create: true
+    identifier_field: title
+    slug: '{{slug}}'
+    sortable_fields: [order, title]
+    fields:
+      - { name: title, label: Title, widget: string }
+      - { name: description, label: Summary, widget: text, required: false, hint: 'One sentence under the title, also the page’s description for search engines.' }
+      - name: section
+        label: Sidebar section
+        widget: select
+        options:
+          - { label: Start here, value: start }
+          - { label: Guides, value: guides }
+          - { label: Reference, value: reference }
+      - { name: order, label: Order in its section, widget: number, value_type: int, min: 0, max: 999 }
+      - { name: body, label: Text, widget: markdown }

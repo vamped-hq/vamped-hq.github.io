@@ -1,0 +1,25 @@
+siteName: vamped editor
+nav:
+  - text: Features
+    href: '#features'
+  - text: How it works
+    href: '#how-it-works'
+  - text: Docs
+    href: /docs/
+  - text: GitHub
+    href: https://github.com/vamped-io/vamped
+cta:
+  text: Get started
+  href: '#how-it-works'
+footerTagline: Made for the night shift.
+footerLinks:
+  - text: Docs
+    href: /docs/
+  - text: GitHub
+    href: https://github.com/vamped-io/vamped
+  - text: npm
+    href: https://www.npmjs.com/package/@vamped/editor
+  - text: Licence
+    href: https://opensource.org/license/mit
+copyright: © {year} vamped editor. A little spooky. A lot of possibility.
+footnote: No vampires were harmed in the making of this editor.

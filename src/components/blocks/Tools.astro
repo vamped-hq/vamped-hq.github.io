@@ -1,0 +1,21 @@
+---
+import type { BlockProps } from '../../lib/blocks';
+import { fieldAttrs } from '../../lib/visual-editing';
+type Props = BlockProps<'tools'>;
+const { caption, items } = Astro.props;
+const f = fieldAttrs(Astro.locals);
+---
+<section class="band tools">
+  <div class="container">
+    {caption && <p class="caption" {...f('caption')}>{caption}</p>}
+    <ul>{items.map((item, i) => <li {...f(`items.${i}.name`)}>{item.name}</li>)}</ul>
+  </div>
+</section>
+<style>
+  .tools { position: relative; padding-block: 36px; text-align: center; }
+  .caption { color: var(--muted); font-size: 0.75rem; letter-spacing: 0.14em; text-transform: uppercase; }
+  ul { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 20px 40px; max-width: 48rem; margin: 24px auto 0; padding: 0; list-style: none; }
+  li { font-size: 1.125rem; font-weight: 700; letter-spacing: -0.02em; }
+  li:nth-child(odd)::after { content: ' ✦'; color: var(--accent); font-size: 0.75rem; }
+  @media (max-width: 800px) { ul { justify-content: center; } }
+</style>
