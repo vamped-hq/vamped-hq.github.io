@@ -5,7 +5,11 @@ section: reference
 order: 2
 ---
 
-Each entry in a block's `fields` describes how one prop is edited. Every type has its own control in the visual editor. In Sveltia's form mode it is edited with the matching Sveltia field, which stores the same value, so editors can switch modes at any time. All fields share these members:
+Each entry in a block's `fields` describes how one prop is edited. Every type has its own control in the visual editor. In Sveltia's form mode it is edited with the matching Sveltia field, which stores the same value, so editors can switch modes at any time.
+
+A block or list item added in the form starts with the same values as in the visual editor: the block's `defaults`, a list's `defaultItem` and a group's `defaultValue`. Optional fields are the exception and start empty in the form, because Sveltia would also write a field's default into saved pages that leave the field out.
+
+All fields share these members:
 
 | Member | What it is for |
 | --- | --- |
