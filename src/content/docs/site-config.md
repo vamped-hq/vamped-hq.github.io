@@ -81,6 +81,8 @@ export default server;
 | `getSiteSettings(locale?)` | Navigation, footer and anything else your layout needs. |
 | `siteSettingsSchema` | The schema of those settings, used to check unsaved ones from the CMS. |
 | `translationsOf(slug)` | The page's URL in every language it exists in. |
+| `listPages(locale?)` | Optional. A language's pages, as `{ slug, title }`. [Page fields](/docs/fields/#pages-and-entries-of-other-collections) and a link's address offer them; without it, editors type the slug or address. |
+| `listEntries(collection, locale?)` | Optional. Another collection's entries, as `{ slug, title }`, or `undefined` for a collection you don't list. Relation fields offer them, and AI assistants get them from `list_entries`; without it, editors type the slug. |
 | `Layout` | The layout the preview renders pages in. It gets `title`, `description`, `settings`, `locale`, `translations`, and with the design editor on, `design`. |
 | `PageRenderer` | The component that renders `sections`, as on your published pages. |
 

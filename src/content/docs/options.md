@@ -64,7 +64,7 @@ export default defineCmsModule({
 | Import | What it is |
 | --- | --- |
 | `@vamped/editor`, `@vamped/editor/astro` | The Astro integration (default export). |
-| `@vamped/editor/blocks` | `defineBlock`, `createRegistry`, `defineVisualEditorConfig`, the field types, shared schemas (`linkSchema`, `imageSchema`, `colorSchema`, `markdownSchema`), `renderMarkdown`, and the page file format (`stringifyPage`, `parsePage`). |
+| `@vamped/editor/blocks` | `defineBlock`, `createRegistry`, `defineVisualEditorConfig`, the field types, shared schemas (`linkSchema`, `imageSchema`, `fileSchema`, `colorSchema`, `markdownSchema`, `dateSchema`, `dateTimeSchema`, `timeSchema`, `pageSlugSchema`, `entrySlugSchema`), the schema helpers `listOf` and `optionalValue`, `renderMarkdown`, and the page file format (`stringifyPage`, `parsePage`, `formatPage`). |
 | `@vamped/editor/cms` | `defineCmsModule` and its types. Also `registerVisualEditor(CMS)`, for a site that starts Sveltia itself; the integration does this for you. |
 
 ## Limits
