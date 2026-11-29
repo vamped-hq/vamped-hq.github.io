@@ -12,9 +12,8 @@
   },
   "dependencies": {
     "@sveltia/cms": "^5.0.2",
-    "@vamped/editor": "file:vendor/vamped-editor-0.2.0.tgz",
+    "@vamped/editor": "file:vendor/vamped-editor-0.3.0.tgz",
     "astro": "^7.4.5",
-    "yaml": "^2.9.1",
     "zod": "^4.6.7"
   },
   "devDependencies": {

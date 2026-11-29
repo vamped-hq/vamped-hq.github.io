@@ -31,6 +31,7 @@ Everything optional is off unless you turn it on. A site with `visualEditor()` a
 | `cmsModules` | Your own additions to `/admin` (below). |
 | `accounts` | The package's own file backend, for sites without Git: email sign-in, accounts and roles, saving as files, publishing, and tools for AI assistants. It will become its own package, `@vamped/accounts`. Leave it off when Sveltia's backend signs people in. |
 | `service` | Build the preview service as a standalone Node server (needs `@astrojs/node`), for editing on a deployed site. See [Deployment](/docs/deployment/). |
+| `staticPreview` | A preview for a static host, with no preview service: the build writes a marked copy of each page, which the editor changes in the browser. It shows text, Markdown, images and block order before a rebuild. Needs `listPages`. See [Deployment](/docs/deployment/#the-live-preview). |
 
 ## CMS modules
 
@@ -74,5 +75,5 @@ Import nothing that loads Sveltia at the top of a module, `@vamped/editor/cms` i
 
 - The page collection must be named `pages`.
 - The site must be served from the root (`base: '/'`).
-- The live preview needs the preview service: `astro dev`, or the standalone service.
+- The live preview renders with the preview service: `astro dev`, or the standalone service. A static site can use `staticPreview` instead, which shows only some changes before a rebuild.
 - Astro is the only supported framework, and Node.js 22.23.4 or later is required.

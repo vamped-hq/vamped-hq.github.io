@@ -17,7 +17,7 @@ npm run build    # static site and /admin in dist/
 | The home page | `src/content/pages/home.yml` (any other page: `src/content/pages/<slug>.yml` → `/<slug>/`) |
 | Navigation and footer | `src/content/settings/site.yml` |
 | Design tokens: night and day colours, typefaces, corners, width | `src/lib/design-tokens.ts` (the list), defaults in `src/styles/global.css`, values in `src/content/settings/design.yml` |
-| What the editor knows about the site | `src/visual-editor.config.ts` (browser), `src/visual-editor.server.ts` (preview service) |
+| What the editor knows about the site | `src/visual-editor.config.ts` (browser), `src/visual-editor.server.ts` (preview service and the static preview's build) |
 | The documentation at `/docs/` | `src/content/docs/*.md` (section and order in each file's front matter), rendered by `src/pages/docs/[...slug].astro` |
 | CMS configuration | `public/admin/config.yml` |
 | Deployment | `.github/workflows/deploy.yml` (GitHub Pages) |
@@ -48,4 +48,4 @@ DNS for `vamped.dev` at the registrar: A records `185.199.108.153`, `185.199.109
 2. In `public/admin/config.yml`, uncomment `auth_type: additions` and set `base_url` to the Worker's URL.
 3. Open https://vamped.dev/admin/, choose **Use Admin Secret**, and run the setup wizard: first admin, GitHub App (install it on this repository only), and add `localhost` under **Domains** to sign in from `npm run dev`.
 
-The live preview of the visual editor needs the Astro dev server (`npm run dev`), so edit with the live preview locally; saves go to the same repository. On the deployed CMS the visual editor shows the structure and the inspector without the preview (not tested yet on this site).
+On the deployed CMS, the visual editor's preview is the static preview (`staticPreview` in `astro.config.mjs`): the build writes a copy of each page to `/__visual/static/`, and the editor changes it in the browser as you type. It shows text, Markdown, images and block order; other changes show once Pages has rebuilt the site after a save, and the editor says which. For the full preview (every change rendered by Astro, the Navigation & footer and design previews), edit locally with `npm run dev`; saves go to the same repository. Not yet tried on vamped.dev itself.

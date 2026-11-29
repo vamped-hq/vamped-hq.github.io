@@ -40,34 +40,25 @@ export default defineVisualEditorConfig({
 
 ## The server config
 
-`src/visual-editor.server.ts` is loaded only by the preview service. It default-exports a `VisualEditorServer`:
+`src/visual-editor.server.ts` is loaded only on the server: by the preview service, and with `staticPreview` by `astro build`. It default-exports a `VisualEditorServer`. Read content through your content collections, as here: they follow saves in `astro dev`, and a path relative to `import.meta.url` doesn't exist any more once the build has bundled the file.
 
 ```ts
-import { readFile } from 'node:fs/promises';
-import { parse } from 'yaml';
+import { getCollection, getEntry } from 'astro:content';
 import type { VisualEditorServer } from '@vamped/editor/blocks';
 import Layout from './components/Layout.astro';
 import PageRenderer from './components/PageRenderer.astro';
-import { registry } from './lib/blocks';
 import { siteSettingsSchema } from './lib/site';
 
-const readYaml = async (path: string) => {
-  try {
-    return parse(await readFile(new URL(path, import.meta.url), 'utf8'));
-  } catch {
-    return undefined;
-  }
-};
-
 const server: VisualEditorServer = {
-  async getPage(slug) {
-    if (!/^[a-z0-9-]+$/.test(slug)) return undefined;
-    const parsed = registry.pageSchema.safeParse(await readYaml(`./content/pages/${slug}.yml`));
-    return parsed.success ? parsed.data : undefined;
+  getPage: async (slug) => (await getEntry('pages', slug))?.data,
+  getSiteSettings: async () => {
+    const entry = await getEntry('settings', 'site');
+    if (!entry) throw new Error('Missing src/content/settings/site.yml');
+    return entry.data;
   },
-  getSiteSettings: async () => siteSettingsSchema.parse(await readYaml('./content/settings/site.yml')),
   siteSettingsSchema,
   translationsOf: async (slug) => ({ en: slug === 'home' ? '/' : `/${slug}/` }),
+  listPages: async () => (await getCollection('pages')).map((page) => ({ slug: page.id, title: page.data.title })),
   Layout,
   PageRenderer,
 };
@@ -81,7 +72,7 @@ export default server;
 | `getSiteSettings(locale?)` | Navigation, footer and anything else your layout needs. |
 | `siteSettingsSchema` | The schema of those settings, used to check unsaved ones from the CMS. |
 | `translationsOf(slug)` | The page's URL in every language it exists in. |
-| `listPages(locale?)` | Optional. A language's pages, as `{ slug, title }`. [Page fields](/docs/fields/#pages-and-entries-of-other-collections) and a link's address offer them; without it, editors type the slug or address. |
+| `listPages(locale?)` | Optional, needed for `staticPreview`, which builds a copy of each. A language's pages, as `{ slug, title }`. [Page fields](/docs/fields/#pages-and-entries-of-other-collections) and a link's address offer them; without it, editors type the slug or address. |
 | `listEntries(collection, locale?)` | Optional. Another collection's entries, as `{ slug, title }`, or `undefined` for a collection you don't list. Relation fields offer them, and AI assistants get them from `list_entries`; without it, editors type the slug. |
 | `Layout` | The layout the preview renders pages in. It gets `title`, `description`, `settings`, `locale`, `translations`, and with the design editor on, `design`. |
 | `PageRenderer` | The component that renders `sections`, as on your published pages. |

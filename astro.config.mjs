@@ -13,6 +13,9 @@ export default defineConfig({
       // Site settings → Website design: the design tokens, with the real site as the preview.
       // Site settings → Navigation & footer: the home page with the unsaved menu and footer.
       siteTools: { design: './src/lib/design-tokens.ts', siteSettings: 'site' },
+      // The visual editor's preview on GitHub Pages, which runs no preview service: the build also
+      // writes a copy of each page to /__visual/static/, changed in the browser as editors type.
+      staticPreview: true,
     }),
   ],
 });
