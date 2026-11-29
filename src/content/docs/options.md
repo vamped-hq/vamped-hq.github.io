@@ -34,11 +34,11 @@ Everything optional is off unless you turn it on. A site with `visualEditor()` a
 
 ## CMS modules
 
-A CMS module is a file that default-exports `defineCmsModule({...})` from `@vamped/editor/cms`. Each of its parts is optional:
+A CMS module is a file that default-exports `defineCmsModule({...})` from `@vamped/editor/cms/module`. Each of its parts is optional:
 
 ```ts
 // src/cms/my-module.ts
-import { defineCmsModule } from '@vamped/editor/cms';
+import { defineCmsModule } from '@vamped/editor/cms/module';
 
 export default defineCmsModule({
   name: 'my-module',
@@ -59,13 +59,16 @@ export default defineCmsModule({
 
 `ctx` tells a module whether `accounts` is on, and lets `prepare` set light or dark for everyone with `ctx.setColorScheme('dark')`.
 
+Import nothing that loads Sveltia at the top of a module, `@vamped/editor/cms` included. Sveltia reads its stored preferences when it loads, and the CMS imports your module before it has set them and before any `prepare` runs. Import such code inside `register`, as above.
+
 ## Exports
 
 | Import | What it is |
 | --- | --- |
 | `@vamped/editor`, `@vamped/editor/astro` | The Astro integration (default export). |
 | `@vamped/editor/blocks` | `defineBlock`, `createRegistry`, `defineVisualEditorConfig`, the field types, shared schemas (`linkSchema`, `imageSchema`, `fileSchema`, `colorSchema`, `markdownSchema`, `dateSchema`, `dateTimeSchema`, `timeSchema`, `pageSlugSchema`, `entrySlugSchema`), the schema helpers `listOf` and `optionalValue`, `renderMarkdown`, and the page file format (`stringifyPage`, `parsePage`, `formatPage`). |
-| `@vamped/editor/cms` | `defineCmsModule` and its types. Also `registerVisualEditor(CMS)`, for a site that starts Sveltia itself; the integration does this for you. |
+| `@vamped/editor/cms/module` | `defineCmsModule` and its types, for CMS modules. Loads no Sveltia. |
+| `@vamped/editor/cms` | `registerVisualEditor(CMS)`, for a site that starts Sveltia itself; the integration does this for you. Loads Sveltia. |
 
 ## Limits
 
