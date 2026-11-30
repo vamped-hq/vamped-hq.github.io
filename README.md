@@ -26,12 +26,12 @@ The CSS uses only tokens (`var(--brand)`, `var(--surface)`, …). The theme togg
 
 In the CMS, **Pages → Home** opens the visual editor with the live preview, **Site settings → Website design** edits the tokens with the real site as the preview, **Site settings → Navigation & footer** previews the menu and footer, and **Documentation** edits the docs in Sveltia's Markdown editor.
 
-## `@vamped/editor` 0.2.0
+## `@vamped/editor` 0.4.0
 
-Until 0.2.0 is on npm, it is installed from `vendor/vamped-editor-0.2.0.tgz` (packed from the vamped repository). Once it is published:
+Until 0.4.0 is on npm, it is installed from `vendor/vamped-editor-0.4.0.tgz` (packed from the vamped repository). Once it is published:
 
 ```sh
-npm install @vamped/editor@0.2.0 && rm -r vendor
+npm install @vamped/editor@0.4.0 && rm -r vendor
 ```
 
 ## Deployment
@@ -48,6 +48,6 @@ DNS for `vamped.dev` at the registrar: A records `185.199.108.153`, `185.199.109
 2. In `public/admin/config.yml`, uncomment `auth_type: additions` and set `base_url` to the Worker's URL.
 3. Open https://vamped.dev/admin/, choose **Use Admin Secret**, and run the setup wizard: first admin, GitHub App (install it on this repository only), and add `localhost` under **Domains** to sign in from `npm run dev`.
 
-On the deployed CMS, the visual editor's preview is the static preview (`staticPreview` in `astro.config.mjs`): the build writes a copy of each page to `/__visual/static/`, and the editor changes it in the browser as you type. It shows text (button text too), Markdown, images and block order; other changes (an icon, the mock-up switch, where a button leads, a list item added or removed, a field emptied) show once Pages has rebuilt the site after a save, and the editor says which. For the full preview (every change rendered by Astro, the Navigation & footer and design previews), edit locally with `npm run dev`; saves go to the same repository. It works on vamped.dev (checked 30 Nov 2026).
+On the deployed CMS, the visual editor's preview is the static preview (`staticPreview` in `astro.config.mjs`): the build writes a copy of each page to `/__visual/static/`, and the editor changes it in the browser as you type. It shows text (button text too), Markdown, images and block order, and, from copies of each block the build renders once per choice, icons, the mock-up switch, buttons and other fields emptied or filled, and list items added, removed or moved; other changes (where a button leads, a second change to one block outside its own field, the numbered steps rearranged beyond one copy) show once Pages has rebuilt the site after a save, and the editor says which. For the full preview (every change rendered by Astro, the Navigation & footer and design previews), edit locally with `npm run dev`; saves go to the same repository. It works on vamped.dev (checked 30 Nov 2026).
 
-In a block component, keep each text field's value as the only text of its marked element, or as its own piece of text beside icons: an arrow or other characters the component adds go in their own element (as with the Compare block's page button). The static preview changes only text it finds exactly as written, so anything else waits for a rebuild.
+In a block component, keep each text field's value as the only text of its marked element, or as its own piece of text beside icons: an arrow or other characters the component adds go in their own element (as with the Compare block's page button). The static preview changes only text it finds exactly as written, and none the component also writes somewhere else (the code cards' `aria-label="Copy: {label}"`, the comparison slider's label), so anything else waits for a rebuild. Mark each list item's element with its path (`items.${i}`, as Features and Tools do): the preview then adds, removes and moves the items itself where the build's copies show that the items don't depend on their place.

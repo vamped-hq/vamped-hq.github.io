@@ -8,7 +8,7 @@ const f = fieldAttrs(Astro.locals);
 <section class="band tools">
   <div class="container">
     {caption && <p class="caption" {...f('caption')}>{caption}</p>}
-    <ul>{items.map((item, i) => <li {...f(`items.${i}.name`)}>{item.name}</li>)}</ul>
+    <ul>{items.map((item, i) => <li {...f(`items.${i}`)}><span {...f(`items.${i}.name`)}>{item.name}</span></li>)}</ul>
   </div>
 </section>
 <style>
