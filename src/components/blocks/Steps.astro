@@ -28,7 +28,7 @@ const f = fieldAttrs(Astro.locals);
     {code.length > 0 && (
       <div class:list={['code', { pair: code.length > 1 }]}>
         <div>
-          <CodeBlock label={code[0]!.label} code={code[0]!.code} attrs={f('code.0')} />
+          <CodeBlock label={code[0]!.label} code={code[0]!.code} attrs={f('code.0')} labelAttrs={f('code.0.label')} codeAttrs={f('code.0.code')} />
           {(note || link) && (
             <p class="note">
               {note && <span {...f('note')}>{note}</span>}
@@ -36,7 +36,7 @@ const f = fieldAttrs(Astro.locals);
             </p>
           )}
         </div>
-        {code.slice(1).map((card, i) => <CodeBlock label={card.label} code={card.code} attrs={f(`code.${i + 1}`)} />)}
+        {code.slice(1).map((card, i) => <CodeBlock label={card.label} code={card.code} attrs={f(`code.${i + 1}`)} labelAttrs={f(`code.${i + 1}.label`)} codeAttrs={f(`code.${i + 1}.code`)} />)}
       </div>
     )}
   </div>

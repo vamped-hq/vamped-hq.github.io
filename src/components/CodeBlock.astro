@@ -1,11 +1,12 @@
 ---
 import Icon from './Icon.astro';
-interface Props { label: string; code: string; attrs?: Record<string, string> }
-const { label, code, attrs = {} } = Astro.props;
+/** `attrs` marks the card, `labelAttrs` and `codeAttrs` its two fields, for the visual editor. */
+interface Props { label: string; code: string; attrs?: Record<string, string>; labelAttrs?: Record<string, string>; codeAttrs?: Record<string, string> }
+const { label, code, attrs = {}, labelAttrs = {}, codeAttrs = {} } = Astro.props;
 ---
 <figure class="code-block" {...attrs}>
-  <figcaption><span>{label}</span><button type="button" data-copy aria-label={`Copy: ${label}`}><Icon name="copy" /><span data-copy-label>Copy</span></button></figcaption>
-  <pre><code>{code}</code></pre>
+  <figcaption><span {...labelAttrs}>{label}</span><button type="button" data-copy aria-label={`Copy: ${label}`}><Icon name="copy" /><span data-copy-label>Copy</span></button></figcaption>
+  <pre><code {...codeAttrs}>{code}</code></pre>
 </figure>
 <script>
   for (const button of document.querySelectorAll<HTMLButtonElement>('[data-copy]')) {

@@ -21,7 +21,7 @@ const f = fieldAttrs(Astro.locals);
             {pageEyebrow && <p class="kicker" {...f('pageEyebrow')}>{pageEyebrow}</p>}
             <h3 {...f('pageHeading')}>{pageHeading}</h3>
             {pageText && <p {...f('pageText')}>{pageText}</p>}
-            {pageButton && <span class="page-button" {...f('pageButton')}>{pageButton} ↗</span>}
+            {pageButton && <span class="page-button"><span {...f('pageButton')}>{pageButton}</span> ↗</span>}
           </div>
         </div>
         <div class="form">

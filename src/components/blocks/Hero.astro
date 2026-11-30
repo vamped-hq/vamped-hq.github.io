@@ -20,7 +20,7 @@ const f = fieldAttrs(Astro.locals);
     )}
     <h1>
       <span {...f('heading')}>{heading}</span>
-      {highlight && <> <span class="highlight" {...f('highlight')}>{highlight}<svg viewBox="0 0 350 14" preserveAspectRatio="none" aria-hidden="true"><path d="M4 10Q170-3 345 6" /></svg></span></>}
+      {highlight && <> <span class="highlight"><span {...f('highlight')}>{highlight}</span><svg viewBox="0 0 350 14" preserveAspectRatio="none" aria-hidden="true"><path d="M4 10Q170-3 345 6" /></svg></span></>}
     </h1>
     {tagline && <p class="tagline" {...f('tagline')}>{tagline}</p>}
     {text && <p class="text" {...f('text')}>{text}</p>}

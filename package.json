@@ -12,7 +12,7 @@
   },
   "dependencies": {
     "@sveltia/cms": "^5.0.2",
-    "@vamped/editor": "file:vendor/vamped-editor-0.3.0.tgz",
+    "@vamped/editor": "file:vendor/vamped-editor-0.3.1.tgz",
     "astro": "^7.4.5",
     "zod": "^4.6.7"
   },
