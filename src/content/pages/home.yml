@@ -5,7 +5,7 @@ sections:
     props:
       badge:
         href: '#open-source'
-        text: Open source. Unreasonably alive. njn
+        text: Open source. Unreasonably alive.
       heading: Your content. With a little
       highlight: more bite.
       note: Free & open source · No database · Your repo, your rules
@@ -26,7 +26,7 @@ sections:
       caption: A natural fit for your favourite tools
       items:
         - name: Astro
-        - name: Sveltia CMS mkn
+        - name: Sveltia CMS
         - name: GitHub
         - name: GitLab
         - name: Gitea
