@@ -5,7 +5,7 @@ sections:
     props:
       badge:
         href: '#open-source'
-        text: Open source. Unreasonably alive.
+        text: Open source. Unreasonably alive. njn
       heading: Your content. With a little
       highlight: more bite.
       note: Free & open source · No database · Your repo, your rules
@@ -26,7 +26,7 @@ sections:
       caption: A natural fit for your favourite tools
       items:
         - name: Astro
-        - name: Sveltia CMS
+        - name: Sveltia CMS mkn
         - name: GitHub
         - name: GitLab
         - name: Gitea
@@ -40,7 +40,7 @@ sections:
         - icon: cursor
           subtitle: Click any text. Make it yours.
           text: Edit real Astro components right in the preview. Even unsaved changes look exactly like your published page.
-          title: Love at first click.
+          title: Love at first click. njknk
         - icon: blocks
           subtitle: Your blocks. In your order.
           text: Build pages from reusable blocks with stable IDs. Drag, drop and rearrange without the fragile magic.
@@ -96,6 +96,7 @@ sections:
   - id: compare-b1t3s0
     props:
       after: Your page, editable
+      anchor: ''
       before: Your form fields
       eyebrow: Same content. A whole new feeling.
       fields:
